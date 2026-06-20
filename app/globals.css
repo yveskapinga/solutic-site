@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
+@theme {
+  --color-solutic-red: #E31E24;
+  --color-solutic-orange: #F7941D;
+  --color-solutic-teal: #36BDB3;
+  --color-solutic-black: #1A1A1A;
+  --color-solutic-dark: #0F172A;
+  --color-solutic-gray: #64748B;
+  --color-solutic-light: #F8FAFC;
+  --color-solutic-white: #FFFFFF;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+::selection {
+  background: rgba(54, 189, 179, 0.3);
+  color: #1A1A1A;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #E31E24 0%, #F7941D 50%, #36BDB3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #E31E24 0%, #F7941D 50%, #36BDB3 100%);
+}
+
+.gradient-bg-soft {
+  background: linear-gradient(135deg, rgba(227, 30, 36, 0.05) 0%, rgba(247, 148, 29, 0.05) 50%, rgba(54, 189, 179, 0.05) 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
 }
